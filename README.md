@@ -1,5 +1,7 @@
 # Mcu_Bsp_Toolkit
 
+[![Arch](https://img.shields.io/badge/Architecture-BSP--APP--TASK_3--Layer-0A66C2.svg)](#) [![MCU](https://img.shields.io/badge/MCU-STM32_%7C_MSPM0_%7C_FreeRTOS-2E8B57.svg)](#)
+
 嵌入式 **三层分离** 实践库：可复用驱动（STM32 / MSPM0）、架构说明、RTT 工具与学习资料。
 
 核心理念：**驱动层与逻辑层保持不动，只替换最顶层调度（裸机 while / FreeRTOS Tasks）。**
