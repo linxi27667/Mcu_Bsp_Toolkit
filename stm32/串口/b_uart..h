@@ -1,16 +1,16 @@
 #ifndef BSP_UART_H
 #define BSP_UART_H
 
-#include "main.h" // °üº¬ STM32 HAL ¿âÍ·ÎÄ¼ş
+#include "main.h" // åŒ…å« STM32 HAL åº“å¤´æ–‡ä»¶
 #include <stdbool.h>
 #include <stdint.h>
 #include <string.h>
 
-// ±©Â¶¸ø APP ²ãµÄ½Ó¿Ú
+// æš´éœ²ç»™ APP å±‚çš„æ¥å£
 void BSP_UART_Init(void);
 bool BSP_UART_Get_Frame(uint8_t *out_buf, uint16_t *out_len);
 
-// ±ØĞë¹ÒÔØµ½ STM32 ÖĞ¶ÏÀïµÄµ×²ã´¦Àíº¯Êı
+// å¿…é¡»æŒ‚è½½åˆ° STM32 ä¸­æ–­é‡Œçš„åº•å±‚å¤„ç†å‡½æ•°
 void BSP_UART_RxCallback(uint8_t data); 
 void BSP_UART_Timeout_Tick(void);       
 

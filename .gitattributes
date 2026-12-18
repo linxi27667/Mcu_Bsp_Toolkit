@@ -1,2 +1,6 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Keep repository Linguist classification pure C
+docs/** linguist-documentation
+skills/** linguist-documentation
