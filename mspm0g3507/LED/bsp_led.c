@@ -3,6 +3,7 @@
  * @brief   LED 驱动核心逻辑实现（BSP — 纯逻辑，跨平台）
  */
 #include "bsp_led.h"
+#include <stddef.h>
 
 /* ================= 1. 设备初始化 ================= */
 
