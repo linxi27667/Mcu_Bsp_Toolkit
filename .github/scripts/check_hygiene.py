@@ -39,7 +39,16 @@ PURE_C_SOURCES = [
     "mspm0g3507/舵机/bsp_servo.c",
     "mspm0g3507/霍尔电机/bsp_encoder_motor.c",
     "mspm0g3507/mpu6050/bsp_mpu6050.c",
+    "common/bsp_foc_math.c",
+    "common/bsp_pid_ctrl.c",
+    "common/bsp_cobs_tlv.c",
 ]
+
+STRICT_C11_SOURCES = {
+    "common/bsp_foc_math.c",
+    "common/bsp_pid_ctrl.c",
+    "common/bsp_cobs_tlv.c",
+}
 
 
 def _forbidden_patterns() -> list[tuple[str, re.Pattern[str]]]:
@@ -98,6 +107,7 @@ def check_header_guards() -> list[str]:
     headers = sorted(
         list((ROOT / "stm32").rglob("*.h"))
         + list((ROOT / "mspm0g3507").rglob("*.h"))
+        + (list((ROOT / "common").rglob("*.h")) if (ROOT / "common").is_dir() else [])
         + (list((ROOT / "tests").rglob("*.h")) if (ROOT / "tests").is_dir() else [])
     )
     for hdr in headers:
@@ -131,8 +141,13 @@ def check_c_syntax() -> list[str]:
             incs.append(f"-I{src.parent.parent / 'SPI总线'}")
         elif src.name == "bsp_mpu6050.c":
             incs.append(f"-I{src.parent.parent / '总线sw_i2c'}")
+        flags = (
+            ["-std=c11", "-Wall", "-Wextra", "-Werror", "-Wpedantic"]
+            if rel_src in STRICT_C11_SOURCES
+            else ["-Wall"]
+        )
         proc = subprocess.run(
-            [gcc, "-fsyntax-only", "-Wall", *incs, str(src)],
+            [gcc, "-fsyntax-only", *flags, *incs, str(src)],
             capture_output=True,
             text=True,
         )

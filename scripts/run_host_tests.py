@@ -26,6 +26,7 @@ class SuiteSpec:
     sources: tuple[str, ...]
     includes: tuple[str, ...]
     defines: tuple[str, ...] = ()
+    extra_flags: tuple[str, ...] = ()
 
 
 SUITES: tuple[SuiteSpec, ...] = (
@@ -125,6 +126,36 @@ SUITES: tuple[SuiteSpec, ...] = (
         ),
         includes=("tests/host_c", "mspm0g3507/总线sw_i2c", "mspm0g3507/mpu6050"),
     ),
+    SuiteSpec(
+        name="common_foc_math",
+        platform="common",
+        sources=(
+            "tests/host_c/test_bsp_foc_math.c",
+            "common/bsp_foc_math.c",
+        ),
+        includes=("tests/host_c", "common"),
+        extra_flags=("-Werror", "-Wpedantic"),
+    ),
+    SuiteSpec(
+        name="common_pid_ctrl",
+        platform="common",
+        sources=(
+            "tests/host_c/test_bsp_pid_ctrl.c",
+            "common/bsp_pid_ctrl.c",
+        ),
+        includes=("tests/host_c", "common"),
+        extra_flags=("-Werror", "-Wpedantic"),
+    ),
+    SuiteSpec(
+        name="common_cobs_tlv",
+        platform="common",
+        sources=(
+            "tests/host_c/test_bsp_cobs_tlv.c",
+            "common/bsp_cobs_tlv.c",
+        ),
+        includes=("tests/host_c", "common"),
+        extra_flags=("-Werror", "-Wpedantic"),
+    ),
 )
 
 
@@ -164,7 +195,7 @@ def run_all_host_tests(
         tmp_dir = Path(tmp_str)
         for suite in selected:
             out_bin = tmp_dir / f"test_{suite.name}{exe_suffix}"
-            cmd = [cc, "-std=c11", "-Wall", "-Wextra", "-O2"]
+            cmd = [cc, "-std=c11", "-Wall", "-Wextra", *suite.extra_flags, "-O2"]
             for d in suite.defines:
                 cmd.append(f"-D{d}")
             for inc in suite.includes:

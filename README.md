@@ -1,6 +1,6 @@
 # Mcu_Bsp_Toolkit v2.2.0
 
-[![Version](https://img.shields.io/badge/Version-2.2.0-2E8B57.svg)](#) [![Language](https://img.shields.io/badge/Language-Pure_C11-00599C.svg)](#) [![Architecture](https://img.shields.io/badge/Architecture-BSP--APP--TASK_3--Layer-0A66C2.svg)](#) [![MCU](https://img.shields.io/badge/MCU-STM32_%7C_MSPM0G3507_%7C_FreeRTOS-2E8B57.svg)](#) [![Host Tests](https://img.shields.io/badge/Host_C11_Tests-9_Suites_%7C_23_Modules-2E8B57.svg)](#hygiene--host-c11-verification) [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Version](https://img.shields.io/badge/Version-2.2.0-2E8B57.svg)](#) [![Language](https://img.shields.io/badge/Language-Pure_C11-00599C.svg)](#) [![Architecture](https://img.shields.io/badge/Architecture-BSP--APP--TASK_3--Layer-0A66C2.svg)](#) [![MCU](https://img.shields.io/badge/MCU-STM32_%7C_MSPM0G3507_%7C_FreeRTOS-2E8B57.svg)](#) [![Host Tests](https://img.shields.io/badge/Host_C11_Tests-12_Suites_%7C_26_Modules-2E8B57.svg)](#hygiene--host-c11-verification) [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 Pure-C embedded **3-layer decoupling (`BSP-APP-TASK`)** driver toolkit for **STM32** and **TI MSPM0G3507**, designed so hardware-independent `bsp_xxx` drivers and `ALG` logic remain unchanged across bare-metal `while(1)` loops and FreeRTOS tasks.
 
@@ -53,11 +53,15 @@ See [`docs/architecture.md`](docs/architecture.md) for full rules and naming con
 | **Servo** | `舵机/` (`bsp_servo`, `app_servo`) | `舵机/` (`bsp_servo`, `app_servo`) | PWM angle control |
 | **Encoder Motor** | `霍尔电机/` (`bsp_encoder_motor`, `app_encoder_motor`) | `霍尔电机/` (`bsp_encoder_motor`, `app_encoder_motor`) | Hall encoder closed-loop |
 | **RTT + EasyLogger** | `RTT EasyLog/` (`SEGGER_RTT`, `easylogger`, `LOG.h`) | — | Firmware ANSI-colored RTT logging |
+| **FOC & 7-Seg SVPWM** | `common/` (`bsp_foc_math`) | `common/` (`bsp_foc_math`) | Portable pure-C11 Clarke/Park, circle limit & 7-segment SVPWM |
+| **Industrial PID & Ramp** | `common/` (`bsp_pid_ctrl`) | `common/` (`bsp_pid_ctrl`) | Anti-windup, integral separation, LPF derivative, slew ramp & 0-latency E-Stop |
+| **COBS + CRC16 TLV** | `common/` (`bsp_cobs_tlv`) | `common/` (`bsp_cobs_tlv`) | Zero-heap COBS framing, CRC16-CCITT/Modbus & streaming byte state machine |
 
 ## Repository Structure
 
 ```text
 Mcu_Bsp_Toolkit/
+├── common/              # Portable zero-heap industrial C11 modules (bsp_foc_math, bsp_pid_ctrl, bsp_cobs_tlv)
 ├── stm32/               # STM32 C drivers, ALG/, and RTT EasyLog firmware stack
 ├── mspm0g3507/          # TI MSPM0G3507 aligned C drivers and ALG/
 ├── docs/                # Architecture & embedded study docs
@@ -76,14 +80,16 @@ Mcu_Bsp_Toolkit/
 
 ## Hygiene & Host C11 Verification
 
-All 23 hardware-independent `ALG/` and `bsp_*.c` modules across both `stm32/` and `mspm0g3507/` are verified beyond syntax-only parsing with a **portable pure-C11 host behavioral unit test harness** (`tests/host_c/` + `scripts/run_host_tests.py`) featuring:
+All 26 hardware-independent `common/`, `ALG/`, and `bsp_*.c` modules across `common/`, `stm32/`, and `mspm0g3507/` are verified beyond syntax-only parsing with a **portable pure-C11 host behavioral unit test harness** (`tests/host_c/` + `scripts/run_host_tests.py`) featuring:
+
+- **Portable Industrial Base (`common/bsp_foc_math`, `common/bsp_pid_ctrl`, `common/bsp_cobs_tlv`)**: Strict `-std=c11 -Wall -Wextra -Werror -Wpedantic` zero-heap verification covering Clarke/Park roundtrips, 7-segment SVPWM sector 1..6 continuity/symmetry/3-phase reconstruction, conditional anti-windup + integral separation + incomplete derivative + 0-latency E-Stop bypass, and COBS + CRC16-CCITT/Modbus streaming half-packet/sticky-frame/noise/bit-flip resilience.
 
 - **Algorithms (`alg_pid`, `alg_kalman`, `alg_competition`)**: Position/incremental PID clamping & anti-windup, 1D/2D Kalman convergence, moving-average/lowpass/median/amplitude/complementary filters, and symmetric `Dead_Zone_Apply` regression testing.
 - **State Machines & Peripherals (`bsp_key`, `bsp_led`, `bsp_uart`, `bsp_servo`, `bsp_stepper`, `bsp_encoder_motor`)**: Mocked HAL hooks verifying glitch rejection, short/double/long key events, 10ms UART timeout framing + 256B overflow guard, servo pulse clamping, stepper pulse counts, and H-bridge + encoder odometry.
 - **Bus Protocol Emulators (`bsp_spi` + `bsp_w25qxx`, `bsp_sw_i2c` + `bsp_mpu6050`)**: Virtual W25Q128 NOR Flash emulator (JEDEC ID, write-enable latch, sector alignment, cross-page guard, 520B multi-page write/readback) and bit-level virtual I2C slave + MPU6050 emulator (real SDA/SCL START/STOP/ACK/Repeated-START + 14-byte IMU burst conversion).
 
 ```bash
-# Run all 9 pure-C11 behavioral test suites (auto-detects gcc/clang/cc)
+# Run all 12 pure-C11 behavioral test suites (auto-detects gcc/clang/cc)
 python scripts/run_host_tests.py -v
 
 # Or build and run via CMake + CTest

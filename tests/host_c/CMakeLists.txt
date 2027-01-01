@@ -8,16 +8,24 @@ enable_testing()
 get_filename_component(REPO_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../.." ABSOLUTE)
 
 function(add_host_suite target_name)
-    cmake_parse_arguments(ARG "" "" "SOURCES;INCLUDES;DEFINES" ${ARGN})
+    cmake_parse_arguments(ARG "STRICT_WERROR" "" "SOURCES;INCLUDES;DEFINES" ${ARGN})
     add_executable(${target_name} ${ARG_SOURCES})
     target_include_directories(${target_name} PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" ${ARG_INCLUDES})
     if(ARG_DEFINES)
         target_compile_definitions(${target_name} PRIVATE ${ARG_DEFINES})
     endif()
     if(MSVC)
-        target_compile_options(${target_name} PRIVATE /W3)
+        if(ARG_STRICT_WERROR)
+            target_compile_options(${target_name} PRIVATE /W4 /WX)
+        else()
+            target_compile_options(${target_name} PRIVATE /W3)
+        endif()
     else()
-        target_compile_options(${target_name} PRIVATE -Wall -Wextra)
+        if(ARG_STRICT_WERROR)
+            target_compile_options(${target_name} PRIVATE -Wall -Wextra -Werror)
+        else()
+            target_compile_options(${target_name} PRIVATE -Wall -Wextra)
+        endif()
         target_link_libraries(${target_name} PRIVATE m)
     endif()
     add_test(NAME ${target_name} COMMAND ${target_name})
@@ -118,4 +126,32 @@ add_host_suite(test_mspm0_i2c_mpu6050
     INCLUDES
         "${REPO_ROOT}/mspm0g3507/总线sw_i2c"
         "${REPO_ROOT}/mspm0g3507/mpu6050"
+)
+
+# Portable industrial common/ pure-C11 suites (-Wall -Wextra -Werror)
+add_host_suite(test_common_foc_math
+    STRICT_WERROR
+    SOURCES
+        test_bsp_foc_math.c
+        "${REPO_ROOT}/common/bsp_foc_math.c"
+    INCLUDES
+        "${REPO_ROOT}/common"
+)
+
+add_host_suite(test_common_pid_ctrl
+    STRICT_WERROR
+    SOURCES
+        test_bsp_pid_ctrl.c
+        "${REPO_ROOT}/common/bsp_pid_ctrl.c"
+    INCLUDES
+        "${REPO_ROOT}/common"
+)
+
+add_host_suite(test_common_cobs_tlv
+    STRICT_WERROR
+    SOURCES
+        test_bsp_cobs_tlv.c
+        "${REPO_ROOT}/common/bsp_cobs_tlv.c"
+    INCLUDES
+        "${REPO_ROOT}/common"
 )
