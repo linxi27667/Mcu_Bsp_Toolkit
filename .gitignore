@@ -1,26 +1,22 @@
-# Python
+# Build artifacts
+build/
+*.o
+*.d
+*.obj
+*.elf
+*.axf
+*.hex
+*.bin
+*.map
+*.lst
+*.crf
+
+# Python cache (for auxiliary skill scripts)
 __pycache__/
 *.py[cod]
-*$py.class
-*.so
-*.egg-info/
-build/
-dist/
 
-# PyInstaller
-*.spec
-
-# RTT data files
-RTTView/rtt_data*.txt
-RTTView/setting.ini
-
-# IDE
+# IDE / OS
 .vscode/
 .idea/
-
-# OS
 .DS_Store
 Thumbs.db
-
-# Built executable
-RTTView.exe

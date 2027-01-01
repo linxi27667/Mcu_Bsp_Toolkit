@@ -17,11 +17,10 @@ LVGL UI 开发全流程技能：XML 生成 → CLI 导出 → 分层架构 → �
 
 | 工具 | 路径 |
 |------|------|
-| **CLI 工具** | `E:\MCU\lvgl_tools\lvgl-cli\LVGL_Pro_CLI-1.1.2-windows\lved-cli.js` |
-| **参考项目** | `E:\MCU\lvgl_tools\lv_port_pc_vscode\lv_port_pc_vscode` |
-| **LVGL Pro 项目** | `E:\MCU\lvgl_editor` |
-| **高昌项目** | `E:\MCU\gaochang\code\lvgl\lv_port_pc_vscode\lv_port_pc_vscode` |
-| **智慧庭院** | `E:\MCU\esp32\xiaozhi1111111111111111111111111\garden\lvgl_sim` |
+| **CLI 工具** | `<LVGL_CLI_PATH>\lved-cli.js` |
+| **参考项目** | `<LVGL_PORT_PATH>\lv_port_pc_vscode` |
+| **LVGL Pro 项目** | `<LVGL_EDITOR_PATH>` |
+| **示例项目** | `<LVGL_SIM_PROJECT>` |
 
 ## 分层架构规范
 
@@ -106,7 +105,7 @@ main/UI/
 ### 完整流程
 
 ```
-1. AI 生成 XML → 保存到 E:\MCU\lvgl_editor\projects\xxx\
+1. AI 生成 XML → 保存到 `<LVGL_EDITOR_PATH>\projects\xxx\`
 2. CLI 导出 C 代码 → lved-cli.js generate 项目路径
 3. 移植到参考项目 → 复制 .c/.h 到 lv_port_pc_vscode\main\UI\
 4. CMake 编译 → 启动 SDL 窗口预览
@@ -118,13 +117,13 @@ main/UI/
 
 ```bash
 # 生成 C 代码
-node "E:\MCU\lvgl_tools\lvgl-cli\LVGL_Pro_CLI-1.1.2-windows\lved-cli.js" generate "项目路径"
+node "<LVGL_CLI_PATH>\lved-cli.js" generate "项目路径"
 
 # 验证 XML
-node "E:\MCU\lvgl_tools\lvgl-cli\LVGL_Pro_CLI-1.1.2-windows\lved-cli.js" validate "项目路径"
+node "<LVGL_CLI_PATH>\lved-cli.js" validate "项目路径"
 
 # 编译参考项目
-cd E:\MCU\lvgl_tools\lv_port_pc_vscode\lv_port_pc_vscode\build
+cd <LVGL_PORT_PATH>\lv_port_pc_vscode\build
 cmake ..
 cmake --build .
 ```
@@ -309,7 +308,7 @@ AI 修改代码 → 编译 → 运行 exe → 截图 → AI 查看截图 → 判
 
 ```bash
 # 编译
-cd E:\MCU\esp32\xiaozhi1111111111111111111111111\garden\lvgl_sim\build3
+cd <LVGL_SIM_PROJECT>\build
 mingw32-make
 
 # 运行并截图
@@ -435,7 +434,7 @@ void ui_export_screenshot(const char *filename) {
 ## 参考项目结构
 
 ```
-E:\MCU\lvgl_tools\lv_port_pc_vscode\lv_port_pc_vscode\
+<LVGL_PORT_PATH>\lv_port_pc_vscode\
 ├── main/
 │   ├── src/
 │   │   └── SDL_main.c          ← 主程序入口
@@ -463,7 +462,7 @@ E:\MCU\lvgl_tools\lv_port_pc_vscode\lv_port_pc_vscode\
 
 2. **保存文件**：
    ```
-   E:\MCU\lvgl_editor\projects\garden_monitor\
+   <LVGL_EDITOR_PATH>\projects\garden_monitor\
    ├── project.xml
    ├── globals.xml
    ├── screens/
@@ -474,7 +473,7 @@ E:\MCU\lvgl_tools\lv_port_pc_vscode\lv_port_pc_vscode\
 
 3. **导出 C 代码**：
    ```bash
-   node "E:\MCU\lvgl_tools\lvgl-cli\LVGL_Pro_CLI-1.1.2-windows\lved-cli.js" generate "E:\MCU\lvgl_editor\projects\garden_monitor"
+   node "<LVGL_CLI_PATH>\lved-cli.js" generate "<LVGL_EDITOR_PATH>\projects\garden_monitor"
    ```
 
 4. **移植到参考项目**：
@@ -484,7 +483,7 @@ E:\MCU\lvgl_tools\lv_port_pc_vscode\lv_port_pc_vscode\
 
 5. **编译验证**：
    ```bash
-   cd E:\MCU\lvgl_tools\lv_port_pc_vscode\lv_port_pc_vscode\build
+   cd <LVGL_PORT_PATH>\lv_port_pc_vscode\build
    cmake --build .
    ```
 

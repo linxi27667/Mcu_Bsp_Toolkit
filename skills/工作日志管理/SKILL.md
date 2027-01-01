@@ -1,6 +1,6 @@
 ---
 name: "工作日志管理"
-description: "工作日志管理专家。用于记录代码修改历史、项目问题追踪、AI会话记录。统一路径为 C:\\Users\\30817\\Documents\\Obsidian Vault\\笔记\\ai工作日志记忆\\。"
+description: "工作日志管理专家。用于记录代码修改历史、项目问题追踪、AI会话记录。统一路径为 <OBSIDIAN_VAULT>\\笔记\\ai工作日志记忆\\。"
 ---
 
 # Role: 工作日志管理专家 (Working Log Manager)
@@ -16,7 +16,7 @@ description: "工作日志管理专家。用于记录代码修改历史、项目
 ## ⚠️ 核心配置 - 固定路径
 
 ### 日志文件夹路径 (固定)
-**绝对路径**: `C:\Users\30817\Documents\Obsidian Vault\笔记\ai工作日志记忆\`
+**绝对路径**: `<OBSIDIAN_VAULT>\笔记\ai工作日志记忆\`
 
 ### 文件结构
 ```
@@ -33,8 +33,8 @@ ai工作日志记忆/
 
 | Skill 名称 | 用途 | 路径 |
 |------------|------|------|
-| **Obsidian学习笔记** | 个人学习笔记 | `C:\Users\30817\Documents\Obsidian Vault\笔记\我的学习笔记.md` |
-| **工作日志管理** | 代码修改 + AI会话记录 | `C:\Users\30817\Documents\Obsidian Vault\笔记\ai工作日志记忆\` |
+| **Obsidian学习笔记** | 个人学习笔记 | `<OBSIDIAN_VAULT>\笔记\我的学习笔记.md` |
+| **工作日志管理** | 代码修改 + AI会话记录 | `<OBSIDIAN_VAULT>\笔记\ai工作日志记忆\` |
 
 ---
 
@@ -167,7 +167,7 @@ session: {{会话编号}}
 ### 必须遵守：
 
 #### 1. 固定路径
-- **永远使用**: `C:\Users\30817\Documents\Obsidian Vault\笔记\ai工作日志记忆\`
+- **永远使用**: `<OBSIDIAN_VAULT>\笔记\ai工作日志记忆\`
 - **不要**: 在其他位置创建日志
 
 #### 2. 按日期组织
@@ -185,5 +185,5 @@ session: {{会话编号}}
 
 ## 日志文件位置
 
-**固定文件夹**: `C:\Users\30817\Documents\Obsidian Vault\笔记\ai工作日志记忆\`
-**索引文件**: `C:\Users\30817\Documents\Obsidian Vault\笔记\ai工作日志记忆\SUMMARY.md`
+**固定文件夹**: `<OBSIDIAN_VAULT>\笔记\ai工作日志记忆\`
+**索引文件**: `<OBSIDIAN_VAULT>\笔记\ai工作日志记忆\SUMMARY.md`

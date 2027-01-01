@@ -16,11 +16,11 @@ description: >
 
 ## 笔记库路径
 
-用户的 Obsidian 笔记库位于：
-- **主库**：`C:\Users\30817\Documents\Obsidian Vault\`
-- **学习笔记**：`C:\Users\30817\Documents\Obsidian Vault\02-学习\`
-- **嵌入式**：`C:\Users\30817\Documents\Obsidian Vault\02-学习\嵌入式\`
-- **AI 工作日志**：`C:\Users\30817\Documents\Obsidian Vault\05-日志\ai工作日志\`
+用户的 Obsidian 笔记库位于（使用本地环境变量或实际目录替换 `<OBSIDIAN_VAULT>`）：
+- **主库**：`<OBSIDIAN_VAULT>\`
+- **学习笔记**：`<OBSIDIAN_VAULT>\02-学习\`
+- **嵌入式**：`<OBSIDIAN_VAULT>\02-学习\嵌入式\`
+- **AI 工作日志**：`<OBSIDIAN_VAULT>\05-日志\ai工作日志\`
 
 ### 与其他 Skills 的关系
 
@@ -161,7 +161,7 @@ description: >
 
 ### 模式 A：普通笔记
 
-**路径**：`C:\Users\30817\Documents\Obsidian Vault\02-学习\{主题}.md`
+**路径**：`<OBSIDIAN_VAULT>\02-学习\{主题}.md`
 
 **规则**：
 - 每条笔记包含时间戳 `YYYY-MM-DD HH:MM`
@@ -203,7 +203,7 @@ tags: [{{TAGS}}]
 
 ### 模式 B：代码学习笔记（LVGL 结构）
 
-**路径**：`C:\Users\30817\Documents\Obsidian Vault\02-学习\嵌入式\{技术名称}\`
+**路径**：`<OBSIDIAN_VAULT>\02-学习\嵌入式\{技术名称}\`
 
 **命名规则**：
 - 文件夹：`{技术名称}/`（如 `LVGL/`、`FreeRTOS/`）
