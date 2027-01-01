@@ -120,7 +120,7 @@ float Dead_Zone_Apply(float value, float dead_zone_min, float dead_zone_max, flo
     } else if (value > dead_zone_max) {
         return (value - dead_zone_max) / (out_range - dead_zone_max) * out_range;
     } else {
-        return (value - dead_zone_min) / (-out_range - dead_zone_min) * out_range;
+        return (value - dead_zone_min) / (-out_range - dead_zone_min) * (-out_range);
     }
 }
 

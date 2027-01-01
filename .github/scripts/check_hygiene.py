@@ -96,7 +96,9 @@ def check_utf8_and_leaks() -> list[str]:
 def check_header_guards() -> list[str]:
     errors: list[str] = []
     headers = sorted(
-        list((ROOT / "stm32").rglob("*.h")) + list((ROOT / "mspm0g3507").rglob("*.h"))
+        list((ROOT / "stm32").rglob("*.h"))
+        + list((ROOT / "mspm0g3507").rglob("*.h"))
+        + (list((ROOT / "tests").rglob("*.h")) if (ROOT / "tests").is_dir() else [])
     )
     for hdr in headers:
         text = hdr.read_text(encoding="utf-8")
@@ -141,11 +143,25 @@ def check_c_syntax() -> list[str]:
     return errors
 
 
+def check_host_c_tests() -> list[str]:
+    runner = ROOT / "scripts" / "run_host_tests.py"
+    if not runner.is_file():
+        return []
+    proc = subprocess.run([sys.executable, str(runner)], capture_output=True, text=True)
+    if proc.stdout.strip():
+        print(proc.stdout.strip())
+    if proc.returncode != 0:
+        err_msg = proc.stderr.strip() or proc.stdout.strip() or f"exit code {proc.returncode}"
+        return [f"Host C11 unit tests failed: {err_msg}"]
+    return []
+
+
 def main() -> int:
     errors = []
     errors.extend(check_utf8_and_leaks())
     errors.extend(check_header_guards())
     errors.extend(check_c_syntax())
+    errors.extend(check_host_c_tests())
 
     if errors:
         print("HYGIENE CHECK FAILED:", file=sys.stderr)
@@ -153,7 +169,7 @@ def main() -> int:
             print(f"  - {err}", file=sys.stderr)
         return 1
 
-    print("ALL C HYGIENE & SYNTAX CHECKS PASSED.")
+    print("ALL C HYGIENE, SYNTAX & HOST C11 UNIT TEST CHECKS PASSED.")
     return 0
 
 

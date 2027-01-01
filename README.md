@@ -1,6 +1,6 @@
-# Mcu_Bsp_Toolkit v2.1.0
+# Mcu_Bsp_Toolkit v2.2.0
 
-[![Version](https://img.shields.io/badge/Version-2.1.0-2E8B57.svg)](#) [![Language](https://img.shields.io/badge/Language-Pure_C-00599C.svg)](#) [![Architecture](https://img.shields.io/badge/Architecture-BSP--APP--TASK_3--Layer-0A66C2.svg)](#) [![MCU](https://img.shields.io/badge/MCU-STM32_%7C_MSPM0G3507_%7C_FreeRTOS-2E8B57.svg)](#) [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Version](https://img.shields.io/badge/Version-2.2.0-2E8B57.svg)](#) [![Language](https://img.shields.io/badge/Language-Pure_C11-00599C.svg)](#) [![Architecture](https://img.shields.io/badge/Architecture-BSP--APP--TASK_3--Layer-0A66C2.svg)](#) [![MCU](https://img.shields.io/badge/MCU-STM32_%7C_MSPM0G3507_%7C_FreeRTOS-2E8B57.svg)](#) [![Host Tests](https://img.shields.io/badge/Host_C11_Tests-9_Suites_%7C_23_Modules-2E8B57.svg)](#hygiene--host-c11-verification) [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 Pure-C embedded **3-layer decoupling (`BSP-APP-TASK`)** driver toolkit for **STM32** and **TI MSPM0G3507**, designed so hardware-independent `bsp_xxx` drivers and `ALG` logic remain unchanged across bare-metal `while(1)` loops and FreeRTOS tasks.
 
@@ -66,24 +66,37 @@ Mcu_Bsp_Toolkit/
 │   └── freertos-dual-core-notes.md # FreeRTOS dual-core Semaphore/Mutex notes
 ├── skills/              # Embedded architecture & CLI closed-loop debug agent skills
 │   └── 嵌入式闭环调试/          # Lightweight Keil/ESP-IDF/J-Link CLI debug helpers (see agent-mcu-flow for full standalone platform)
-├── .github/             # Hygiene, UTF-8, header-guard & gcc syntax CI
+├── tests/host_c/        # Pure-C11 host unit tests (unity_lite.h, virtual SPI flash & bit-level I2C MPU6050 emulators, CMakeLists.txt)
+├── scripts/             # Cross-platform host C11 test runner (run_host_tests.py)
+├── .github/             # Hygiene, UTF-8, header-guard, gcc syntax & host C11 behavioral CI
 ├── .gitattributes       # Linguist documentation markers for pure-C classification
 ├── LICENSE              # MIT License
 └── README.md
 ```
 
-## Hygiene & Verification
+## Hygiene & Host C11 Verification
 
-All hardware-independent `ALG/` and `bsp_*.c` modules compile cleanly under `gcc -fsyntax-only -Wall`, every `.h` header enforces `#ifndef`/`#pragma once` guards, and all source/doc files are UTF-8 (no BOM):
+All 23 hardware-independent `ALG/` and `bsp_*.c` modules across both `stm32/` and `mspm0g3507/` are verified beyond syntax-only parsing with a **portable pure-C11 host behavioral unit test harness** (`tests/host_c/` + `scripts/run_host_tests.py`) featuring:
+
+- **Algorithms (`alg_pid`, `alg_kalman`, `alg_competition`)**: Position/incremental PID clamping & anti-windup, 1D/2D Kalman convergence, moving-average/lowpass/median/amplitude/complementary filters, and symmetric `Dead_Zone_Apply` regression testing.
+- **State Machines & Peripherals (`bsp_key`, `bsp_led`, `bsp_uart`, `bsp_servo`, `bsp_stepper`, `bsp_encoder_motor`)**: Mocked HAL hooks verifying glitch rejection, short/double/long key events, 10ms UART timeout framing + 256B overflow guard, servo pulse clamping, stepper pulse counts, and H-bridge + encoder odometry.
+- **Bus Protocol Emulators (`bsp_spi` + `bsp_w25qxx`, `bsp_sw_i2c` + `bsp_mpu6050`)**: Virtual W25Q128 NOR Flash emulator (JEDEC ID, write-enable latch, sector alignment, cross-page guard, 520B multi-page write/readback) and bit-level virtual I2C slave + MPU6050 emulator (real SDA/SCL START/STOP/ACK/Repeated-START + 14-byte IMU burst conversion).
 
 ```bash
+# Run all 9 pure-C11 behavioral test suites (auto-detects gcc/clang/cc)
+python scripts/run_host_tests.py -v
+
+# Or build and run via CMake + CTest
+cmake -S tests/host_c -B build_host_tests && cmake --build build_host_tests && ctest --test-dir build_host_tests --output-on-failure
+
+# Full CI gate: UTF-8, leak scan, header guards, gcc -fsyntax-only, and all host C11 behavioral tests
 python .github/scripts/check_hygiene.py
 ```
 
 ## Related Ecosystem Projects
 
-- **[Pyqt_Rtt_Viewer v2.0.0](https://github.com/linxi27667/Pyqt_Rtt_Viewer)** — Multi-probe PyQt5 Desktop GUI, Web RTTView (WebUSB + Remote Agent), and zero-GUI Headless CLI (`rtt-viewer-cli`) built to pair with `stm32/RTT EasyLog`.
-- **[agent-mcu-flow](https://github.com/linxi27667/agent-mcu-flow)** — Agentic MCU build, flash, and RTT closed-loop debugging workflow.
+- **[Pyqt_Rtt_Viewer v2.3.0](https://github.com/linxi27667/Pyqt_Rtt_Viewer)** — Multi-probe PyQt5 Desktop GUI, Web RTTView (WebUSB + Remote Agent), and zero-GUI Headless CLI (`rtt-viewer-cli`) built to pair with `stm32/RTT EasyLog`.
+- **[agent-mcu-flow v0.8.0](https://github.com/linxi27667/agent-mcu-flow)** — Agentic MCU build, flash, ELF/stack regression diff, pin codegen, and RTT closed-loop debugging workflow.
 
 ## License
 
