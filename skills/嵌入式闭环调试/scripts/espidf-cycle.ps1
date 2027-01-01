@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [string]$ProjectPath = (Get-Location).Path,
-    [string]$IdfPath = "E:\MCU\esp32\.espressif\v5.5.3\esp-idf",
+    [string]$IdfPath = $env:IDF_PATH,
     [string]$Port,
     [int]$Baud = 115200,
     [switch]$BuildOnly,
@@ -15,8 +15,20 @@ $ErrorActionPreference = "Stop"
 if (-not (Test-Path -LiteralPath $ProjectPath)) {
     throw "ProjectPath not found: $ProjectPath"
 }
-if (-not (Test-Path -LiteralPath (Join-Path $IdfPath "export.ps1"))) {
-    throw "ESP-IDF export.ps1 not found: $IdfPath"
+if (-not $IdfPath) {
+    foreach ($candidate in @(
+        "C:\Espressif\frameworks\esp-idf-v5.5.3",
+        "$env:USERPROFILE\esp\v5.5.3\esp-idf",
+        "$env:USERPROFILE\esp\esp-idf"
+    )) {
+        if (Test-Path -LiteralPath (Join-Path $candidate "export.ps1")) {
+            $IdfPath = $candidate
+            break
+        }
+    }
+}
+if (-not $IdfPath -or -not (Test-Path -LiteralPath (Join-Path $IdfPath "export.ps1"))) {
+    throw "ESP-IDF export.ps1 not found. Set IDF_PATH or pass -IdfPath."
 }
 
 if (($Flash -or $MonitorSeconds -gt 0) -and -not $Port) {

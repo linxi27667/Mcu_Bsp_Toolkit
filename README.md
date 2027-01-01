@@ -1,6 +1,6 @@
-# Mcu_Bsp_Toolkit v1.0.0
+# Mcu_Bsp_Toolkit v2.1.0
 
-[![Version](https://img.shields.io/badge/Version-1.0.0-2E8B57.svg)](#) [![Language](https://img.shields.io/badge/Language-Pure_C-00599C.svg)](#) [![Architecture](https://img.shields.io/badge/Architecture-BSP--APP--TASK_3--Layer-0A66C2.svg)](#) [![MCU](https://img.shields.io/badge/MCU-STM32_%7C_MSPM0G3507_%7C_FreeRTOS-2E8B57.svg)](#) [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Version](https://img.shields.io/badge/Version-2.1.0-2E8B57.svg)](#) [![Language](https://img.shields.io/badge/Language-Pure_C-00599C.svg)](#) [![Architecture](https://img.shields.io/badge/Architecture-BSP--APP--TASK_3--Layer-0A66C2.svg)](#) [![MCU](https://img.shields.io/badge/MCU-STM32_%7C_MSPM0G3507_%7C_FreeRTOS-2E8B57.svg)](#) [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 Pure-C embedded **3-layer decoupling (`BSP-APP-TASK`)** driver toolkit for **STM32** and **TI MSPM0G3507**, designed so hardware-independent `bsp_xxx` drivers and `ALG` logic remain unchanged across bare-metal `while(1)` loops and FreeRTOS tasks.
 
@@ -64,7 +64,8 @@ Mcu_Bsp_Toolkit/
 │   ├── architecture.md          # BSP-APP-TASK 3-layer separation guide
 │   ├── lvgl-core-flow.md        # LVGL init, refresh loop & event notes
 │   └── freertos-dual-core-notes.md # FreeRTOS dual-core Semaphore/Mutex notes
-├── skills/              # Embedded architecture & engineering agent skills
+├── skills/              # Embedded architecture & CLI closed-loop debug agent skills
+│   └── 嵌入式闭环调试/          # Lightweight Keil/ESP-IDF/J-Link CLI debug helpers (see agent-mcu-flow for full standalone platform)
 ├── .github/             # Hygiene, UTF-8, header-guard & gcc syntax CI
 ├── .gitattributes       # Linguist documentation markers for pure-C classification
 ├── LICENSE              # MIT License

@@ -1,14 +1,14 @@
 # ESP-IDF / ESP32 闭环
 
-## 固定优先环境
+## 默认优先环境
 
 ```powershell
-$IdfPath = 'E:\MCU\esp32\.espressif\v5.5.3\esp-idf'
+$IdfPath = if ($env:IDF_PATH) { $env:IDF_PATH } else { 'C:\Espressif\frameworks\esp-idf-v5.5.3' }
 & "$IdfPath\export.ps1"
 idf.py build
 ```
 
-如果这个路径不存在，再搜索 `C:\Espressif`、`%USERPROFILE%\esp`、`E:\MCU\esp32\.espressif`。
+如果这个路径不存在，再搜索 `$env:IDF_PATH`、`C:\Espressif`、`%USERPROFILE%\esp`。
 
 ## 端口选择
 

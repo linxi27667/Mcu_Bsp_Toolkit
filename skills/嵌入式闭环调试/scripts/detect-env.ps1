@@ -16,7 +16,7 @@ function Find-FirstExisting {
 }
 
 $espIdf = Find-FirstExisting @(
-    "E:\MCU\esp32\.espressif\v5.5.3\esp-idf",
+    $env:IDF_PATH,
     "C:\Espressif\frameworks\esp-idf-v5.5.3",
     "$env:USERPROFILE\esp\v5.5.3\esp-idf",
     "$env:USERPROFILE\esp\esp-idf"
@@ -36,8 +36,7 @@ if (-not $keil) {
 $jlinkTools = @()
 $jlinkRoots = @(
     "C:\Program Files\SEGGER\JLink",
-    "C:\Program Files (x86)\SEGGER\JLink",
-    "E:\MCU\BSP"
+    "C:\Program Files (x86)\SEGGER\JLink"
 )
 foreach ($root in $jlinkRoots) {
     foreach ($exe in @("JLinkRTTLogger.exe","JLinkRTTClient.exe","JLinkGDBServerCL.exe","JLink.exe","JLinkExe.exe")) {
